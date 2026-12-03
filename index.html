@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madonna's Resort — Poolside Day Tour Invitation</title>
+  <style>
+    :root {
+      --pool-deep: #025b78;
+      --pool-mid: #009ec2;
+      --pool-light: #5ce1e6;
+      --pool-foam: #e6fbff;
+      --sun-gold: #ffb703;
+      --coral: #ff6b6b;
+      --ink: #0f2936;
+      --muted: #4b6b7a;
+      --card-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.45) 0%, transparent 28%),
+        radial-gradient(circle at 82% 20%, rgba(92, 225, 230, 0.45) 0%, transparent 35%),
+        linear-gradient(160deg, #007799 0%, #00a8cc 48%, #38d9e8 100%);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Pool water shimmer overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 25% 30%, rgba(255,255,255,0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 75% 65%, rgba(255,255,255,0.16) 0%, transparent 55%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.05) 0px,
+          rgba(255, 255, 255, 0.05) 2px,
+          transparent 2px,
+          transparent 36px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.05) 0px,
+          rgba(255, 255, 255, 0.05) 2px,
+          transparent 2px,
+          transparent 36px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Floating bubbles */
+    .bubble {
+      position: fixed;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(255,255,255,0.15));
+      border: 1px solid rgba(255,255,255,0.45);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp 12s infinite ease-in-out;
+    }
+    .b1 { width: 42px; height: 42px; left: 8%; bottom: -50px; animation-delay: 0s; }
+    .b2 { width: 24px; height: 24px; left: 26%; bottom: -40px; animation-delay: 3s; }
+    .b3 { width: 56px; height: 56px; right: 12%; bottom: -60px; animation-delay: 1.5s; }
+    .b4 { width: 30px; height: 30px; right: 28%; bottom: -45px; animation-delay: 5s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.7; }
+      50% { transform: translateY(-45vh) translateX(12px) scale(1.06); opacity: 0.9; }
+      100% { transform: translateY(-95vh) translateX(-8px) scale(0.95); opacity: 0; }
+    }
+
+    /* Top Control Bar */
+    .toolbar {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-snapshot {
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(2, 91, 120, 0.75);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-snapshot:hover {
+      background: var(--pool-deep);
+    }
+
+    /* Invitation Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow:
+        0 24px 60px rgba(1, 56, 77, 0.35),
+        0 0 0 6px rgba(255, 255, 255, 0.32);
+    }
+
+    /* Poolside Header Illustration */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #026c8e 0%, #00a8cc 60%, #48cae4 100%);
+      color: #fff;
+      padding: 36px 28px 54px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .sun-glow {
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe066 0%, rgba(255, 183, 3, 0.35) 55%, transparent 75%);
+    }
+
+    .pool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 10px rgba(0, 62, 84, 0.25);
+      margin-bottom: 8px;
+    }
+
+    .hero .subtitle {
+      font-size: 15px;
+      color: #e0faff;
+      font-weight: 500;
+    }
+
+    /* Pool Wave Divider */
+    .wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 34px;
+      display: block;
+    }
+
+    /* Pool Tile Accent Strip */
+    .tile-strip {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      height: 8px;
+      background: #bceef7;
+    }
+    .tile-strip span:nth-child(odd) { background: #72efdd; }
+    .tile-strip span:nth-child(even) { background: #48cae4; }
+
+    /* Body Content */
+    .content {
+      padding: 26px 26px 30px;
+    }
+
+    .welcome-box {
+      text-align: center;
+      margin-bottom: 22px;
+      padding: 0 6px;
+    }
+    .welcome-box p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .info-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #f0fbfe;
+      border: 1px solid #cdeef7;
+      border-radius: 18px;
+      padding: 15px 16px;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pool-mid), var(--pool-deep));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 158, 194, 0.25);
+    }
+
+    .info-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--pool-mid);
+      margin-bottom: 3px;
+    }
+
+    .info-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .info-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Reminder Tags */
+    .tips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tip-tag {
+      background: #fff8e6;
+      border: 1px solid #ffe08a;
+      color: #8a5a00;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-map {
+      background: linear-gradient(135deg, #009ec2, #025b78);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(2, 91, 120, 0.25);
+    }
+
+    .btn-cal {
+      background: #e6f8fc;
+      color: var(--pool-deep);
+      border: 1px solid #b5e8f5;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 41, 54, 0.92);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 99;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Snapshot Mode */
+    body.snapshot-mode .toolbar,
+    body.snapshot-mode .actions {
+      display: none !important;
+    }
+    body.snapshot-mode {
+      justify-content: center;
+      padding-top: 28px;
+    }
+
+    .exit-snapshot {
+      display: none;
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      background: rgba(15, 41, 54, 0.78);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    body.snapshot-mode .exit-snapshot {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+
+  <button class="exit-snapshot" onclick="toggleSnapshot()">✕ Exit Preview</button>
+
+  <!-- Top Controls -->
+  <div class="toolbar">
+    <button class="btn-snapshot" onclick="toggleSnapshot()">📸 Snapshot Mode</button>
+  </div>
+
+  <!-- Invitation Card -->
+  <main class="card">
+    <header class="hero">
+      <div class="sun-glow"></div>
+      <div class="pool-badge">🏊‍♂️ POOLSIDE DAY OUTING</div>
+      <h1>Madonna's Resort Poolside Outing</h1>
+      <p class="subtitle">Sun, Pool &amp; Good Vibes — You're Invited!</p>
+
+      <!-- Water Wave SVG -->
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path fill="#bceef7" fill-opacity="0.6" d="M0,32L80,37.3C160,43,320,53,480,53.3C640,53,800,43,960,37.3C1120,32,1280,32,1360,32L1440,32L1440,90L1360,90C1280,90,1120,90,960,90C800,90,640,90,480,90C320,90,160,90,80,90L0,90Z"></path>
+        <path fill="#ffffff" fill-opacity="0.95" d="M0,52L80,57.3C160,63,320,73,480,71.3C640,69,800,55,960,51.3C1120,48,1280,55,1360,58.7L1440,62L1440,90L1360,90C1280,90,1120,90,960,90C800,90,640,90,480,90C320,90,160,90,80,90L0,90Z"></path>
+      </svg>
+    </header>
+
+    <div class="tile-strip">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="content">
+      <div class="welcome-box">
+        <p>Take a refreshing break by the pool! Join us for a fun-filled day of swimming, great food, and relaxation.</p>
+      </div>
+
+      <div class="info-grid">
+        <!-- Date -->
+        <div class="info-item">
+          <div class="icon-box">📅</div>
+          <div>
+            <div class="info-label">DATE</div>
+            <div class="info-value">Tuesday, December 8, 2026</div>
+          </div>
+        </div>
+
+        <!-- Time -->
+        <div class="info-item">
+          <div class="icon-box">⏰</div>
+          <div>
+            <div class="info-label">TIME</div>
+            <div class="info-value">08:00 AM – 05:00 PM (Day Tour)</div>
+          </div>
+        </div>
+
+        <!-- Venue -->
+        <div class="info-item">
+          <div class="icon-box">📍</div>
+          <div>
+            <div class="info-label">VENUE</div>
+            <div class="info-value">Madonna's Resort</div>
+            <div class="info-sub">Gutierez St., Poblacion, Malvar, Batangas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tips">
+        <span class="tip-tag">🩱 Bring Swimwear &amp; Extra Clothes</span>
+        <span class="tip-tag">🕶️ Sunscreen &amp; Towels</span>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-map" href="https://maps.google.com/?q=Madonna's+Resort+Malvar+Batangas" target="_blank" rel="noopener">
+          🗺️ Google Maps
+        </a>
+        <button class="btn btn-cal" onclick="downloadICS()">
+          📆 Add to Calendar
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    function toggleSnapshot() {
+      document.body.classList.toggle('snapshot-mode');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function downloadICS() {
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Madonnas Resort Invitation//EN",
+        "BEGIN:VEVENT",
+        "DTSTART:20261208T080000",
+        "DTEND:20261208T170000",
+        "SUMMARY:Madonna's Resort Poolside Day Tour",
+        "LOCATION:Madonna's Resort, Gutierez St., Poblacion, Malvar, Batangas",
+        "DESCRIPTION:Poolside Day Outing (08:00 AM - 05:00 PM). Please bring swimwear and extra clothes.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Madonnas-Resort-1208.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("📆 Calendar file (.ics) downloaded");
+    }
+  </script>
+</body>
+</html>
